@@ -8,13 +8,13 @@ export default function DashboardPage() {
     ReportDashboard.Base.StiLicense.key = LICENSE_KEY_REPORT;
 
     const report = ReportDashboard.Report.StiReport.createNewDashboard();
-    report.loadFile("dashboard/Report.mrt");
+    report.loadFile("dashboard/visor_management_dashboard.mrt");
 
     setReportVariables(report, {
-      OrganizationId: 274,
-      SiteId: 3803,
-      Timezone: "US/Mountain",
-      UserId: 0,
+      // OrganizationId: 274,
+      // SiteId: 3803,
+      // Timezone: "US/Mountain",
+      // UserId: 0,
       URL: "https://reports-dev.mobohubb.com/",
     });
 

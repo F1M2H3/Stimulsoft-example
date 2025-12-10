@@ -1,0 +1,1052 @@
+{
+  "ReportVersion": "2025.4.2.0",
+  "ReportGuid": "de7d5c57ff8e4c1683b97849b07919b9",
+  "ReportName": "Schedule Summary",
+  "ReportAlias": "Schedule Summary",
+  "ReportAuthor": "Nestor Beleno",
+  "ReportDescription": null,
+  "ReportCreated": "/Date(1740765523000+0000)/",
+  "ReportChanged": "/Date(1764613018436+0000)/",
+  "EngineVersion": "EngineV2",
+  "ScriptLanguage": "CSharp",
+  "ParametersOrientation": "Vertical",
+  "Script": "using System;\r\nusing System.Drawing;\r\nusing System.Windows.Forms;\r\nusing System.Data;\r\nusing Stimulsoft.Controls;\r\nusing Stimulsoft.Base.Drawing;\r\nusing Stimulsoft.Report;\r\nusing Stimulsoft.Report.Dialogs;\r\nusing Stimulsoft.Report.Components;\r\n\r\nnamespace Reports\r\n{\r\n    public class Report : Stimulsoft.Report.StiReport\r\n    {\r\n        public Report()        {\r\n            this.InitializeComponent();\r\n        }\r\n\r\n        #region StiReport Designer generated code - do not modify\r\n\t\t#endregion StiReport Designer generated code - do not modify\r\n    }\r\n}\r\n",
+  "CalculationMode": "Interpretation",
+  "ReferencedAssemblies": {
+    "0": "System.Dll",
+    "1": "System.Drawing.Dll",
+    "2": "System.Windows.Forms.Dll",
+    "3": "System.Data.Dll",
+    "4": "System.Xml.Dll",
+    "5": "Stimulsoft.Controls.Dll",
+    "6": "Stimulsoft.Base.Dll",
+    "7": "Stimulsoft.Report.Dll"
+  },
+  "Dictionary": {
+    "Variables": {
+      "0": {
+        "Name": "Schedule",
+        "Alias": "Schedule",
+        "Type": "Stimulsoft.Report.StringList",
+        "RequestFromUser": true,
+        "Key": "cf11b45911f14b738ecf91d646cbac5d",
+        "DialogInfo": {
+          "ItemsInitializationType": "Columns",
+          "KeysColumn": "schedulers.schedulerId",
+          "ValuesColumn": "schedulers.scheduleName",
+          "CheckedColumn": "schedulers;schedulers.schedulerId",
+          "AllowUserValues": false
+        }
+      },
+      "1": {
+        "Name": "Shift",
+        "Alias": "Shift",
+        "Type": "Stimulsoft.Report.StringList",
+        "RequestFromUser": true,
+        "Key": "557564ba083a4f1788205538ef0e324e",
+        "DialogInfo": {
+          "DateTimeType": "DateAndTime",
+          "ItemsInitializationType": "Columns",
+          "KeysColumn": "shifts.shiftId",
+          "ValuesColumn": "shifts.shiftName",
+          "CheckedColumn": "shifts;shifts.shiftId",
+          "BindingValuesColumn": "shifts.schedulerId",
+          "AllowUserValues": false,
+          "BindingValue": true,
+          "BindingVariable": "Schedule"
+        }
+      },
+      "2": {
+        "Name": "Employee",
+        "Alias": "Employee",
+        "Type": "Stimulsoft.Report.StringList",
+        "RequestFromUser": true,
+        "Description": "contiene la lista de valores de employees",
+        "Key": "18f4db0760944793a27f79f69c8053f8",
+        "DialogInfo": {
+          "DateTimeType": "DateAndTime",
+          "ItemsInitializationType": "Columns",
+          "KeysColumn": "employees.employeeId",
+          "ValuesColumn": "employees.employeeName",
+          "CheckedColumn": "employees;employees.employeeId",
+          "AllowUserValues": false
+        }
+      },
+      "3": {
+        "Value": "Today",
+        "Name": "StartDate",
+        "Alias": "StartDate",
+        "Type": "System.DateTime",
+        "RequestFromUser": true,
+        "InitBy": "Expression",
+        "Key": "044eaa352fe64f24ae109c40c3c9cad3",
+        "DialogInfo": {
+          "SortDirection": "None",
+          "SortField": "Key"
+        }
+      },
+      "4": {
+        "Value": "Today",
+        "Name": "EndDate",
+        "Alias": "EndDate",
+        "Type": "System.DateTime",
+        "RequestFromUser": true,
+        "InitBy": "Expression",
+        "Key": "3a4829c49a724bbfb26b93bab64e8b65",
+        "DialogInfo": {
+          "SortDirection": "None",
+          "SortField": "Key"
+        }
+      },
+      "5": {
+        "Value": "rpt_schedule_summary",
+        "Name": "code",
+        "Alias": "code",
+        "Type": "System.String",
+        "Description": "Name report indentificate",
+        "Key": "222d81db94d44eb9adf9fa2a78e5e3bd"
+      },
+      "6": {
+        "Value": "766",
+        "Name": "OrganizationId",
+        "Alias": "OrganizationId",
+        "Type": "System.Int32",
+        "ReadOnly": true,
+        "Key": "b140ec5f63f94011ad1ab28d77257bb8"
+      },
+      "7": {
+        "Value": "https://reports-dev.mobohubb.com/",
+        "Name": "URL",
+        "Alias": "URL",
+        "Type": "System.String",
+        "Key": "9e89054df0294ea39a4cadb15cbfdb90"
+      },
+      "8": {
+        "Value": "America/Bogota",
+        "Name": "Timezone",
+        "Alias": "Timezone",
+        "Type": "System.String",
+        "Key": "4e324197a17647a8bac0197ab01fdf61"
+      },
+      "9": {
+        "Value": "4409",
+        "Name": "SiteId",
+        "Alias": "SiteId",
+        "Type": "System.String",
+        "Key": "41880c22d174440880fac37f7775cd6e"
+      }
+    },
+    "DataSources": {
+      "0": {
+        "Ident": "StiDataTableSource",
+        "Name": "results",
+        "Alias": "results",
+        "Key": "a2cbe9fa3f6743748d803b3924238d25",
+        "Columns": {
+          "0": {
+            "Name": "SiteId",
+            "Index": -1,
+            "NameInSource": "SiteId",
+            "Alias": "SiteId",
+            "Type": "System.Decimal",
+            "Key": "8e5c92ef08b84c1abe643ce49ffaba88"
+          },
+          "1": {
+            "Name": "SiteName",
+            "Index": -1,
+            "NameInSource": "SiteName",
+            "Alias": "SiteName",
+            "Type": "System.String",
+            "Key": "3d65e5ad7c7249ae9a627a7e54cab36d"
+          },
+          "2": {
+            "Name": "UserId",
+            "Index": -1,
+            "NameInSource": "UserId",
+            "Alias": "UserId",
+            "Type": "System.Decimal",
+            "Key": "f9b395690125465ca8d9ec1b3e54ae9f"
+          },
+          "3": {
+            "Name": "Employee",
+            "Index": -1,
+            "NameInSource": "Employee",
+            "Alias": "Employee",
+            "Type": "System.String",
+            "Key": "d5c83f30e75c4218b9be0502eeaf1202"
+          },
+          "4": {
+            "Name": "ScheduleId",
+            "Index": -1,
+            "NameInSource": "ScheduleId",
+            "Alias": "ScheduleId",
+            "Type": "System.Decimal",
+            "Key": "7e2949d3cdbc4af28d70e59335c06ecc"
+          },
+          "5": {
+            "Name": "ScheduleName",
+            "Index": -1,
+            "NameInSource": "ScheduleName",
+            "Alias": "ScheduleName",
+            "Type": "System.String",
+            "Key": "48cb54587a69422aa1e1f3e182ad2bfb"
+          },
+          "6": {
+            "Name": "ShiftId",
+            "Index": -1,
+            "NameInSource": "ShiftId",
+            "Alias": "ShiftId",
+            "Type": "System.Decimal",
+            "Key": "35d213de1b884baca7cdf41d4eecd1c1"
+          },
+          "7": {
+            "Name": "ShiftTitle",
+            "Index": -1,
+            "NameInSource": "ShiftTitle",
+            "Alias": "ShiftTitle",
+            "Type": "System.String",
+            "Key": "5c49bd90d0fc4cab98988a9cf863b9b5"
+          },
+          "8": {
+            "Name": "Role",
+            "Index": -1,
+            "NameInSource": "Role",
+            "Alias": "Role",
+            "Type": "System.String",
+            "Key": "6bcafcfb08de42bc840931cc19adbf88"
+          },
+          "9": {
+            "Name": "RoleColor",
+            "Index": -1,
+            "NameInSource": "RoleColor",
+            "Alias": "RoleColor",
+            "Type": "System.String",
+            "Key": "b92480b42f604aba92b2f91b5b69755f"
+          },
+          "10": {
+            "Name": "startDate",
+            "Index": -1,
+            "NameInSource": "startDate",
+            "Alias": "startDate",
+            "Type": "System.DateTime",
+            "Key": "9f5abcab95d74ee8a0cce5da8e1ca340"
+          },
+          "11": {
+            "Name": "finishDate",
+            "Index": -1,
+            "NameInSource": "finishDate",
+            "Alias": "finishDate",
+            "Type": "System.DateTime",
+            "Key": "344ec3516ed64b04b23cd296f33d16db"
+          },
+          "12": {
+            "Name": "plannedRegularHours",
+            "Index": -1,
+            "NameInSource": "plannedRegularHours",
+            "Alias": "plannedRegularHours",
+            "Type": "System.Single",
+            "Key": "0d5bbcd94cf345f49ba10e85ffa104bf"
+          },
+          "13": {
+            "Name": "TotalPlannedHours",
+            "Index": -1,
+            "NameInSource": "TotalPlannedHours",
+            "Alias": "TotalPlannedHours",
+            "Type": "System.Single",
+            "Key": "0690d26f0389426f82dcf3e10a536fef"
+          }
+        },
+        "NameInSource": "MyData.results"
+      },
+      "1": {
+        "Ident": "StiDataTableSource",
+        "Name": "schedulers",
+        "Alias": "schedulers",
+        "Key": "ee6234ef6c094574a68f36b27f814020",
+        "Columns": {
+          "0": {
+            "Name": "schedulerId",
+            "Index": -1,
+            "NameInSource": "schedulerId",
+            "Alias": "schedulerId",
+            "Type": "System.Decimal",
+            "Key": "b3b9b9e1d0894aa8b6460685a3be273e"
+          },
+          "1": {
+            "Name": "scheduleName",
+            "Index": -1,
+            "NameInSource": "scheduleName",
+            "Alias": "scheduleName",
+            "Type": "System.String",
+            "Key": "cc5a2affe415458f91217d18c80f33b9"
+          },
+          "2": {
+            "Name": "siteId",
+            "Index": -1,
+            "NameInSource": "siteId",
+            "Alias": "siteId",
+            "Type": "System.Decimal",
+            "Key": "8c705e62f92f49daa31e82371f4b7347"
+          },
+          "3": {
+            "Name": "userId",
+            "Index": -1,
+            "NameInSource": "userId",
+            "Alias": "userId",
+            "Type": "System.Decimal",
+            "Key": "054c3525d0b3474d951213941ee06fdf"
+          }
+        },
+        "NameInSource": "Schedule.results"
+      },
+      "2": {
+        "Ident": "StiDataTableSource",
+        "Name": "shifts",
+        "Alias": "shifts",
+        "Key": "b1875f8ecc0043fcb1c19d6faea3957e",
+        "Columns": {
+          "0": {
+            "Name": "shiftId",
+            "Index": -1,
+            "NameInSource": "shiftId",
+            "Alias": "shiftId",
+            "Type": "System.Decimal",
+            "Key": "2ff4acaf98684a6a98c5b89e74ca06cb"
+          },
+          "1": {
+            "Name": "shiftName",
+            "Index": -1,
+            "NameInSource": "shiftName",
+            "Alias": "shiftName",
+            "Type": "System.String",
+            "Key": "585a7edcf9b546ff8f763603fad0ca36"
+          },
+          "2": {
+            "Name": "schedulerId",
+            "Index": -1,
+            "NameInSource": "schedulerId",
+            "Alias": "schedulerId",
+            "Type": "System.Decimal",
+            "Key": "0643a9cc0edc4ea3849e65964307450f"
+          }
+        },
+        "NameInSource": "Shift.results"
+      },
+      "3": {
+        "Ident": "StiDataTableSource",
+        "Name": "employees",
+        "Alias": "employees",
+        "Key": "97bb400cdac2448394171909ff52505e",
+        "Columns": {
+          "0": {
+            "Name": "employeeId",
+            "Index": -1,
+            "NameInSource": "employeeId",
+            "Alias": "employeeId",
+            "Type": "System.Decimal",
+            "Key": "01cd0ea2572841ecafaccdd213e99891"
+          },
+          "1": {
+            "Name": "employeeName",
+            "Index": -1,
+            "NameInSource": "employeeName",
+            "Alias": "employeeName",
+            "Type": "System.String",
+            "Key": "81f7d0392b0b479581957bee2fa78e10"
+          }
+        },
+        "NameInSource": "Employee.results"
+      }
+    },
+    "Databases": {
+      "0": {
+        "Ident": "StiJsonDatabase",
+        "Name": "MyData",
+        "Alias": "MyData",
+        "Key": "65ab1ef8542248198743f2f758c2d2ca",
+        "CastToColumnType": "CastToColumnType",
+        "PathData": "{URL}report-data?code={code}&filters=param_startDate={StartDate.ToString(\"yyyy-MM-dd\")}|param_endDate={EndDate.ToString(\"yyyy-MM-dd\")}|s.id={Schedule}|ss.id={Shift}|prs.personnelId={Employee}|site.accountId={SiteId}|param_OrganizationId={OrganizationId}|param_Timezone={Timezone}",
+        "HeadersString": "KbG43fdgW2jYiwzj45QnvB8LzGCDhzv+Qjn13RGevH/bI6r92zQM5zGL6P59rQZXPiCBcWtF+s+Hffq+EFca6Q=="
+      },
+      "1": {
+        "Ident": "StiJsonDatabase",
+        "Name": "Schedule",
+        "Alias": "Schedule",
+        "Key": "7f1e2a4cbc664d8d91ef8f58e0fb3da8",
+        "CastToColumnType": "LeaveUnprocessed",
+        "PathData": "{URL}report-data?code=rpt_schedule_summary_filter_schedule&filters=param_OrganizationId={OrganizationId}",
+        "HeadersString": ""
+      },
+      "2": {
+        "Ident": "StiJsonDatabase",
+        "Name": "Shift",
+        "Alias": "Shift",
+        "Key": "b303241ee6ac4b528a37f645f9139470",
+        "CastToColumnType": "LeaveUnprocessed",
+        "PathData": "{URL}report-data?code=rpt_schedule_summary_filter_shift&filters=param_OrganizationId={OrganizationId}",
+        "HeadersString": ""
+      },
+      "3": {
+        "Ident": "StiJsonDatabase",
+        "Name": "Employee",
+        "Alias": "Employee",
+        "Key": "6ecc72f86ec8424e924eab841bcc4fbf",
+        "CastToColumnType": "LeaveUnprocessed",
+        "PathData": "{URL}report-data?code=rpt_schedule_summary_filter_employee&filters=param_startDate={StartDate.ToString(\"yyyy-MM-dd\")}|param_endDate={EndDate.ToString(\"yyyy-MM-dd\")}|param_OrganizationId={OrganizationId}|param_Timezone={Timezone}",
+        "HeadersString": ""
+      }
+    }
+  },
+  "Pages": {
+    "0": {
+      "Ident": "StiPage",
+      "Name": "ScheduleSummaryTable",
+      "Guid": "67e5dd3041dd48348bab6f0df1cdcf02",
+      "Interaction": {
+        "Ident": "StiInteraction"
+      },
+      "Expressions": {
+        "0": {
+          "Name": "Brush",
+          "Expression": "SolidBrushValue(\"#FFFFFF\")"
+        }
+      },
+      "Border": ";;2;;;;;solid:Black",
+      "Brush": "solid:255,255,255",
+      "Components": {
+        "0": {
+          "Ident": "StiPanel",
+          "Name": "PanelMessage",
+          "ClientRectangle": "0,8.6,27.8,1.4",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Expressions": {
+            "0": {
+              "Name": "Enabled",
+              "Expression": "{IsDataEmpty(results)}"
+            }
+          },
+          "Border": ";;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "Text5",
+              "ClientRectangle": "0,0,27.8,1.4",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "No data for selected filters."
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": "Cambria;14;Bold, Italic;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:165,165,165",
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiImage",
+              "Name": "Image1",
+              "ClientRectangle": "10.4,0.4,0.6,0.6",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "Icon": "Exclamation"
+            }
+          }
+        },
+        "1": {
+          "Ident": "StiHeaderBand",
+          "Name": "HeaderBand1",
+          "ClientRectangle": "0,0.4,27.8,1.8",
+          "ComponentPlacement": "h.ap.ReportExample",
+          "Interaction": {
+            "Ident": "StiInteraction"
+          },
+          "Border": "All;;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiText",
+              "Name": "ShiftTitleTxt",
+              "ClientRectangle": "0,1,2.2,0.8",
+              "ComponentPlacement": "h.ap.HeaderBand1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Employee"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": "Cambria;10;Bold;",
+              "Border": "Top, Right;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "1": {
+              "Ident": "StiText",
+              "Name": "Text1",
+              "ClientRectangle": "0,0,27.8,1",
+              "ComponentPlacement": "h.ap.HeaderBand1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Schedule Summary {StartDate.ToString(\"yyyy-MM-dd\")} - {EndDate.ToString(\"yyyy-MM-dd\")}"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": "Cambria;14;Bold;",
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "Type": "Expression"
+            },
+            "2": {
+              "Ident": "StiText",
+              "Name": "Text2",
+              "ClientRectangle": "2.2,1,2.6,0.8",
+              "ComponentPlacement": "h.ap.HeaderBand1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Site Name"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": "Cambria;10;Bold;",
+              "Border": "Top, Right;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "3": {
+              "Ident": "StiText",
+              "Name": "Text3",
+              "ClientRectangle": "4.8,1,3.2,0.8",
+              "ComponentPlacement": "h.ap.HeaderBand1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Schedule Name"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": "Cambria;10;Bold;",
+              "Border": "Top, Right;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "4": {
+              "Ident": "StiText",
+              "Name": "Text4",
+              "ClientRectangle": "11.2,1,3.4,0.8",
+              "ComponentPlacement": "h.ap.HeaderBand1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Rol"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": "Cambria;10;Bold;",
+              "Border": "Top, Right;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "5": {
+              "Ident": "StiText",
+              "Name": "Text6",
+              "ClientRectangle": "8,1,3.2,0.8",
+              "ComponentPlacement": "h.ap.HeaderBand1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Shift Title"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": "Cambria;10;Bold;",
+              "Border": "Top, Right;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "6": {
+              "Ident": "StiText",
+              "Name": "Text8",
+              "ClientRectangle": "14.6,1,3.6,0.8",
+              "ComponentPlacement": "h.ap.HeaderBand1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Start Date"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": "Cambria;10;Bold;",
+              "Border": "Top, Right;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "7": {
+              "Ident": "StiText",
+              "Name": "Text9",
+              "ClientRectangle": "18.2,1,3.6,0.8",
+              "ComponentPlacement": "h.ap.HeaderBand1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Text": {
+                "Value": "Finish Date\r\n"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": "Cambria;10;Bold;",
+              "Border": "Top, Right;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "8": {
+              "Ident": "StiText",
+              "Name": "Text10",
+              "ClientRectangle": "21.8,1,3,0.8",
+              "ComponentPlacement": "h.ap.HeaderBand1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "CanGrow": true,
+              "Text": {
+                "Value": "Planned Regulars Hours"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": "Cambria;10;Bold;",
+              "Border": "Top, Right;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            },
+            "9": {
+              "Ident": "StiText",
+              "Name": "Text11",
+              "ClientRectangle": "24.8,1,3,0.8",
+              "ComponentPlacement": "h.ap.HeaderBand1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "CanGrow": true,
+              "Text": {
+                "Value": "Total Planned Hours"
+              },
+              "HorAlignment": "Center",
+              "VertAlignment": "Center",
+              "Font": "Cambria;10;Bold;",
+              "Border": "Top, Right;;;;;;;solid:Black",
+              "Brush": "solid:",
+              "TextBrush": "solid:Black",
+              "TextOptions": {
+                "WordWrap": true
+              },
+              "Type": "Expression"
+            }
+          }
+        },
+        "2": {
+          "Ident": "StiDataBand",
+          "Name": "Datascheduler_shift",
+          "ClientRectangle": "0,3,27.8,1",
+          "ComponentPlacement": "d.ReportExample",
+          "Interaction": {
+            "Ident": "StiBandInteraction",
+            "SortingEnabled": false,
+            "SortingColumn": "Datascheduler_shift.Employee"
+          },
+          "Border": "Left, Right;;;;;;;solid:Black",
+          "Brush": "solid:",
+          "Components": {
+            "0": {
+              "Ident": "StiPanel",
+              "Name": "Panel1",
+              "ClientRectangle": "0,0,27.8,1",
+              "Interaction": {
+                "Ident": "StiInteraction"
+              },
+              "Border": ";;;;;;;solid:Black",
+              "Brush": "solid:",
+              "Components": {
+                "0": {
+                  "Ident": "StiText",
+                  "Name": "txtSite",
+                  "ClientRectangle": "2.2,0,2.6,1",
+                  "ComponentPlacement": "d.Datascheduler_shift",
+                  "Interaction": {
+                    "Ident": "StiInteraction",
+                    "SortingEnabled": false
+                  },
+                  "CanGrow": true,
+                  "Text": {
+                    "Value": "{Trim(results.SiteName)}"
+                  },
+                  "VertAlignment": "Center",
+                  "Border": "Right, Bottom;;;;;;;solid:Black",
+                  "Brush": "solid:",
+                  "TextBrush": "solid:Black",
+                  "TextOptions": {
+                    "WordWrap": true
+                  },
+                  "Margins": {
+                    "Left": 3.0,
+                    "Right": 3.0,
+                    "Top": 0.0,
+                    "Bottom": 0.0
+                  },
+                  "Type": "Expression"
+                },
+                "1": {
+                  "Ident": "StiText",
+                  "Name": "txtScheduleName",
+                  "ClientRectangle": "4.8,0,3.2,1",
+                  "ComponentPlacement": "d.Datascheduler_shift",
+                  "Interaction": {
+                    "Ident": "StiInteraction",
+                    "SortingEnabled": false
+                  },
+                  "CanGrow": true,
+                  "Text": {
+                    "Value": "{Trim(results.ScheduleName)}"
+                  },
+                  "VertAlignment": "Center",
+                  "Border": "Right, Bottom;;;;;;;solid:Black",
+                  "Brush": "solid:",
+                  "TextBrush": "solid:Black",
+                  "TextOptions": {
+                    "WordWrap": true
+                  },
+                  "Margins": {
+                    "Left": 3.0,
+                    "Right": 3.0,
+                    "Top": 0.0,
+                    "Bottom": 0.0
+                  },
+                  "Type": "Expression"
+                },
+                "2": {
+                  "Ident": "StiText",
+                  "Name": "txtShift",
+                  "ClientRectangle": "8,0,3.2,1",
+                  "ComponentPlacement": "d.Datascheduler_shift",
+                  "Interaction": {
+                    "Ident": "StiInteraction",
+                    "SortingEnabled": false
+                  },
+                  "CanGrow": true,
+                  "Text": {
+                    "Value": "{Trim(results.ShiftTitle)}"
+                  },
+                  "VertAlignment": "Center",
+                  "Border": "Right, Bottom;;;;;;;solid:Black",
+                  "Brush": "solid:",
+                  "TextBrush": "solid:Black",
+                  "TextOptions": {
+                    "WordWrap": true
+                  },
+                  "Margins": {
+                    "Left": 3.0,
+                    "Right": 3.0,
+                    "Top": 0.0,
+                    "Bottom": 0.0
+                  },
+                  "Type": "Expression"
+                },
+                "3": {
+                  "Ident": "StiText",
+                  "Name": "txtStartTime",
+                  "ClientRectangle": "14.6,0,3.6,1",
+                  "ComponentPlacement": "d.Datascheduler_shift",
+                  "Interaction": {
+                    "Ident": "StiInteraction",
+                    "SortingEnabled": false,
+                    "SortingColumn": "Datascheduler_shift.SiteId"
+                  },
+                  "CanGrow": true,
+                  "Text": {
+                    "Value": "{Trim(results.startDate)}"
+                  },
+                  "HorAlignment": "Center",
+                  "VertAlignment": "Center",
+                  "Border": "Right, Bottom;;;;;;;solid:Black",
+                  "Brush": "solid:",
+                  "TextBrush": "solid:Black",
+                  "TextOptions": {
+                    "WordWrap": true
+                  },
+                  "Margins": {
+                    "Left": 3.0,
+                    "Right": 3.0,
+                    "Top": 0.0,
+                    "Bottom": 0.0
+                  },
+                  "Type": "Expression"
+                },
+                "4": {
+                  "Ident": "StiText",
+                  "Name": "txtEndTime",
+                  "ClientRectangle": "18.2,0,3.6,1",
+                  "ComponentPlacement": "d.Datascheduler_shift",
+                  "Interaction": {
+                    "Ident": "StiInteraction",
+                    "SortingEnabled": false
+                  },
+                  "CanGrow": true,
+                  "Text": {
+                    "Value": "{Trim(results.finishDate)}"
+                  },
+                  "HorAlignment": "Center",
+                  "VertAlignment": "Center",
+                  "Border": "Right, Bottom;;;;;;;solid:Black",
+                  "Brush": "solid:",
+                  "TextBrush": "solid:Black",
+                  "TextOptions": {
+                    "WordWrap": true
+                  },
+                  "Margins": {
+                    "Left": 3.0,
+                    "Right": 3.0,
+                    "Top": 0.0,
+                    "Bottom": 0.0
+                  },
+                  "Type": "Expression"
+                },
+                "5": {
+                  "Ident": "StiText",
+                  "Name": "txtPRH",
+                  "ClientRectangle": "21.8,0,3,1",
+                  "ComponentPlacement": "d.Datascheduler_shift",
+                  "Interaction": {
+                    "Ident": "StiInteraction",
+                    "SortingEnabled": false
+                  },
+                  "CanGrow": true,
+                  "Text": {
+                    "Value": "{Trim(results.plannedRegularHours)}"
+                  },
+                  "HorAlignment": "Center",
+                  "VertAlignment": "Center",
+                  "Font": ";;Bold;",
+                  "Border": "Right, Bottom;;;;;;;solid:Black",
+                  "Brush": "solid:",
+                  "TextBrush": "solid:Black",
+                  "TextOptions": {
+                    "WordWrap": true
+                  },
+                  "Margins": {
+                    "Left": 3.0,
+                    "Right": 3.0,
+                    "Top": 0.0,
+                    "Bottom": 0.0
+                  },
+                  "Type": "Expression"
+                },
+                "6": {
+                  "Ident": "StiText",
+                  "Name": "txtTPH",
+                  "ClientRectangle": "24.8,0,3,1",
+                  "ComponentPlacement": "d.Datascheduler_shift",
+                  "Interaction": {
+                    "Ident": "StiInteraction",
+                    "SortingEnabled": false
+                  },
+                  "CanGrow": true,
+                  "Tag": {
+                    "Value": "{results.Employee}"
+                  },
+                  "ProcessingDuplicates": "BasedOnTagMerge",
+                  "Text": {
+                    "Value": "{results.TotalPlannedHours}"
+                  },
+                  "HorAlignment": "Center",
+                  "VertAlignment": "Center",
+                  "Font": ";;Bold;",
+                  "Border": "Bottom;;;;;;;solid:Black",
+                  "Brush": "solid:",
+                  "TextBrush": "solid:Black",
+                  "TextOptions": {
+                    "WordWrap": true
+                  },
+                  "Margins": {
+                    "Left": 3.0,
+                    "Right": 3.0,
+                    "Top": 0.0,
+                    "Bottom": 0.0
+                  },
+                  "Type": "Expression"
+                },
+                "7": {
+                  "Ident": "StiText",
+                  "Name": "txtEmployee",
+                  "ClientRectangle": "0,0,2.2,1",
+                  "ComponentPlacement": "d.Datascheduler_shift",
+                  "Interaction": {
+                    "Ident": "StiInteraction",
+                    "SortingEnabled": false
+                  },
+                  "CanGrow": true,
+                  "ProcessingDuplicates": "Merge",
+                  "Text": {
+                    "Value": "{Trim(results.Employee)}"
+                  },
+                  "VertAlignment": "Center",
+                  "Border": "Right, Bottom;;;;;;;solid:Black",
+                  "Brush": "solid:",
+                  "TextBrush": "solid:Black",
+                  "TextOptions": {
+                    "WordWrap": true
+                  },
+                  "Margins": {
+                    "Left": 3.0,
+                    "Right": 3.0,
+                    "Top": 0.0,
+                    "Bottom": 0.0
+                  },
+                  "Type": "Expression"
+                },
+                "8": {
+                  "Ident": "StiPanel",
+                  "Name": "PanelRol",
+                  "ClientRectangle": "11.2,0,3.4,1",
+                  "Interaction": {
+                    "Ident": "StiInteraction",
+                    "SortingEnabled": false
+                  },
+                  "Border": "Right, Bottom;;;;;;;solid:Black",
+                  "Brush": "solid:",
+                  "Components": {
+                    "0": {
+                      "Ident": "StiText",
+                      "Name": "txtRole",
+                      "ClientRectangle": "0,0,2.8,1",
+                      "ComponentPlacement": "d.Datascheduler_shift",
+                      "Interaction": {
+                        "Ident": "StiInteraction",
+                        "SortingEnabled": false
+                      },
+                      "CanGrow": true,
+                      "Text": {
+                        "Value": "{Trim(results.Role)}"
+                      },
+                      "VertAlignment": "Center",
+                      "Border": ";;;;;;;solid:Black",
+                      "Brush": "solid:",
+                      "TextBrush": "solid:Black",
+                      "TextOptions": {
+                        "WordWrap": true
+                      },
+                      "Margins": {
+                        "Left": 3.0,
+                        "Right": 3.0,
+                        "Top": 0.0,
+                        "Bottom": 0.0
+                      },
+                      "Type": "Expression"
+                    },
+                    "1": {
+                      "Ident": "StiShape",
+                      "Name": "shapeRoleColor",
+                      "ClientRectangle": "2.8,0.3,0.4,0.4",
+                      "ComponentPlacement": "d.Datascheduler_shift",
+                      "Interaction": {
+                        "Ident": "StiInteraction",
+                        "SortingEnabled": false
+                      },
+                      "Expressions": {
+                        "0": {
+                          "Name": "Brush",
+                          "Expression": "SolidBrushValue(results.RoleColor)"
+                        },
+                        "1": {
+                          "Name": "BackgroundColor",
+                          "Expression": "data.RoleColor"
+                        }
+                      },
+                      "Brush": "solid:",
+                      "ShapeType": {
+                        "Ident": "StiOvalShapeType"
+                      },
+                      "Font": "Cambria;12;;",
+                      "HorAlignment": "Left",
+                      "VertAlignment": "Top",
+                      "Text": ""
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "DataSourceName": "results",
+          "DataRelationName": null,
+          "FilterOn": false,
+          "GapAfterLastColumn": false
+        }
+      },
+      "Orientation": "Landscape",
+      "PageWidth": 29.8,
+      "PageHeight": 21.01,
+      "Watermark": {
+        "TextBrush": "solid:50,0,0,0"
+      },
+      "Margins": {
+        "Left": 1.0,
+        "Right": 1.0,
+        "Top": 1.0,
+        "Bottom": 1.0
+      },
+      "ReportUnit": {
+        "Ident": "StiCentimetersUnit"
+      }
+    }
+  }
+}

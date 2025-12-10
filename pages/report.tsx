@@ -9,7 +9,7 @@ export default function ReportPage(){
     Report.Base.StiLicense.key = LICENSE_KEY_REPORT;
 
     const report = new Report.Report.StiReport();
-    report.loadFile("reports/Report.mrt");
+    report.loadFile("reports/schedule_summary.mrt");
 
     setReportVariables(report, {
       OrganizationId: 766,
