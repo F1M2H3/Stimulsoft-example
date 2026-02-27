@@ -8,7 +8,7 @@ export default function DashboardPage() {
     ReportDashboard.Base.StiLicense.key = LICENSE_KEY_REPORT;
 
     const report = ReportDashboard.Report.StiReport.createNewDashboard();
-    report.loadFile("dashboard/Report.mrt");
+    report.loadFile("dashboard/Contract Compliance V1.mrt");
 
     setReportVariables(report, {
       OrganizationId: 274,

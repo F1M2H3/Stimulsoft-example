@@ -1,0 +1,1808 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<StiSerializer version="1.02" type="Net" application="StiReport">
+  <CalculationMode>Interpretation</CalculationMode>
+  <Dictionary Ref="1" type="Dictionary" isKey="true">
+    <BusinessObjects isList="true" count="0" />
+    <Databases isList="true" count="1">
+      <MyData Ref="2" type="Stimulsoft.Report.Dictionary.StiJsonDatabase" isKey="true">
+        <Alias>MyData</Alias>
+        <HeadersString />
+        <Key>be8b8ae91cf043dabf270bf5c538149f</Key>
+        <Name>MyData</Name>
+        <PathData>{URL}/report-data?code=rpt_date_security_walks&amp;filters=param_startDate={formated(StartDate)}|param_endDate={formated(EndDate)}|param_Timezone={Timezone}|param_SiteId={SiteId}</PathData>
+      </MyData>
+    </Databases>
+    <DataSources isList="true" count="1">
+      <results Ref="3" type="DataTableSource" isKey="true">
+        <Alias>results</Alias>
+        <Columns isList="true" count="28">
+          <value>ORIGINAL,qrCodeId,qrCodeId,qrCodeId,System.String,_x0038_83bdcee495945e4ab94586c8e593096</value>
+          <value>ORIGINAL,scanPointName,scanPointName,scanPointName,System.String,_x0035_97d76f8b59244ff90621b5990a4504f</value>
+          <value>ORIGINAL,scanDate,scanDate,scanDate,System.DateTime,_x0032_e60c767f0bc4d1da7f56a99e82d0375</value>
+          <value>ORIGINAL,h0,h0,h0,System.String,_x0035_ba8c4187535409eba276d79677c21a9</value>
+          <value>ORIGINAL,h1,h1,h1,System.String,_x0031_6e37b9322bf47f0af9b71313552223a</value>
+          <value>ORIGINAL,h2,h2,h2,System.String,a255ba1bad214798b5db657c1ddcd333</value>
+          <value>ORIGINAL,h3,h3,h3,System.String,_x0036_538ae776808429dacffc62a0c607b5f</value>
+          <value>ORIGINAL,h4,h4,h4,System.String,_x0031_54fb6b3e3c04db8bf3704ca14db1ed2</value>
+          <value>ORIGINAL,h5,h5,h5,System.String,_x0030_fe55bca4e964533b78aa0f77514e07f</value>
+          <value>ORIGINAL,h6,h6,h6,System.String,_x0036_87a4b1ab38c43099efd7a5bad581aae</value>
+          <value>ORIGINAL,h7,h7,h7,System.String,bb9c7d4511d5423d935242686d1f588b</value>
+          <value>ORIGINAL,h8,h8,h8,System.String,_x0030_ec3148510e143c7bcc537d63e7f8562</value>
+          <value>ORIGINAL,h9,h9,h9,System.String,_x0030_fa7a2a969294237b8fd2b12c864540a</value>
+          <value>ORIGINAL,h10,h10,h10,System.String,_x0030_a602b8365234241960534efa50bb3d2</value>
+          <value>ORIGINAL,h11,h11,h11,System.String,edbb6fde89814f6e82ce0afa3357122d</value>
+          <value>ORIGINAL,h12,h12,h12,System.String,_x0033_b95d47863b2400a8ec5d273384adb13</value>
+          <value>ORIGINAL,h13,h13,h13,System.String,_x0033_ce006e27d804ae6809f0fa65ce4510a</value>
+          <value>ORIGINAL,h14,h14,h14,System.String,_x0036_43f8474d32f468d97e60b287db2a134</value>
+          <value>ORIGINAL,h15,h15,h15,System.String,_x0038_994a9213f1a4e4495d6e9b74cbe5116</value>
+          <value>ORIGINAL,h16,h16,h16,System.String,ef7d2d53e9f140b586c21072cba5084a</value>
+          <value>ORIGINAL,h17,h17,h17,System.String,_x0034_988a15d72c9467bb9e160eb88232897</value>
+          <value>ORIGINAL,h18,h18,h18,System.String,c2075675eb4547d394bcf6b8fd271f1b</value>
+          <value>ORIGINAL,h19,h19,h19,System.String,_x0034_1ce15b15522493eb67ff1b388030332</value>
+          <value>ORIGINAL,h20,h20,h20,System.String,ab41663aa6964295acf45940482b9188</value>
+          <value>ORIGINAL,h21,h21,h21,System.String,_x0039_488ea30ab7748bbaeb98284dbe945a1</value>
+          <value>ORIGINAL,h22,h22,h22,System.String,b93e0cb4d9f94eb1a44934986c79b91b</value>
+          <value>ORIGINAL,h23,h23,h23,System.String,dc2fea6d6ae14992b9862bb399067cfb</value>
+          <value>ORIGINAL,Total,Total,Total,System.Decimal,_x0036_8fc0ff1168e4798b06c1cb3ab8f6028</value>
+        </Columns>
+        <Dictionary isRef="1" />
+        <Key>d1ac4c34d96b4eddb9582e94a1ba2020</Key>
+        <Name>results</Name>
+        <NameInSource>MyData.results</NameInSource>
+      </results>
+    </DataSources>
+    <Relations isList="true" count="0" />
+    <Report isRef="0" />
+    <Resources isList="true" count="0" />
+    <UserFunctions isList="true" count="1">
+      <formated Ref="4" type="Stimulsoft.Report.Dictionary.StiUserFunction" isKey="true">
+        <Arguments isList="true" count="1">
+          <value>date,DateOnly,</value>
+        </Arguments>
+        <Name>formated</Name>
+        <Script>return date.ToString("yyyy-MM-dd")</Script>
+        <ScriptCSharp>return date.ToString("yyyy-MM-dd")</ScriptCSharp>
+        <ScriptJS>	if (!date) return "";
+    
+	// Convertir a Date si es necesario
+var d = date;
+	if (!(d instanceof Date)) {
+	d = new Date(d);
+}
+    
+	// Si no es fecha válida
+	if (isNaN(d.getTime())) return "";
+    
+	// Formatear
+var year = d.getFullYear();
+var month = ('0' + (d.getMonth() + 1)).slice(-2);
+var day = ('0' + d.getDate()).slice(-2);
+    
+	return year + '-' + month + '-' + day;</ScriptJS>
+        <ScriptVB>Return "Hello"</ScriptVB>
+      </formated>
+    </UserFunctions>
+    <Variables isList="true" count="5">
+      <value>,StartDate,StartDate,,System.DateOnly,Today,False,True,True,False,_x003C__x003F_xml_x0020_version_x003D__x0022_1.0_x0022__x0020_encoding_x003D__x0022_utf-16_x0022__x0020_standalone_x003D__x0022_no_x0022__x003F__x003E__x003C_StiSerializer_x0020_application_x003D__x0022_State_x0022__x003E__x003C_SortDirection_x003E_None_x003C__x002F_SortDirection_x003E__x003C_SortField_x003E_Key_x003C__x002F_SortField_x003E__x003C_BindingVariable_x0020_isNull_x003D__x0022_true_x0022__x0020__x002F__x003E__x003C_Mask_x003E_hh:mm:ss_x003C__x002F_Mask_x003E__x003C__x002F_StiSerializer_x003E_,bc56a239f308422887fbe12064d8e7f4</value>
+      <value>,EndDate,EndDate,,System.DateOnly,Today,False,True,True,False,_x003C__x003F_xml_x0020_version_x003D__x0022_1.0_x0022__x0020_encoding_x003D__x0022_utf-16_x0022__x0020_standalone_x003D__x0022_no_x0022__x003F__x003E__x003C_StiSerializer_x0020_application_x003D__x0022_State_x0022__x003E__x003C_SortDirection_x003E_None_x003C__x002F_SortDirection_x003E__x003C_SortField_x003E_Key_x003C__x002F_SortField_x003E__x003C_BindingVariable_x0020_isNull_x003D__x0022_true_x0022__x0020__x002F__x003E__x003C__x002F_StiSerializer_x003E_,_x0036_8b277df5f904a988eedbc78b7497f21</value>
+      <value>,URL,URL,endpoind_x0020_de_x0020_la_x0020_lambda_x0020_,System.String,_x000D__x000A_https:_x002F__x002F_reports-dev.mobohubb.com,False,False,False,False,,_x0039_913639e602440ada2c9313008ba9c94</value>
+      <value>,SiteId,SiteId,,System.String,_x0033_803,False,False,False,False,_x003C__x003F_xml_x0020_version_x003D__x0022_1.0_x0022__x0020_encoding_x003D__x0022_utf-16_x0022__x0020_standalone_x003D__x0022_no_x0022__x003F__x003E__x003C_StiSerializer_x0020_application_x003D__x0022_State_x0022__x003E__x003C_DateTimeType_x003E_DateAndTime_x003C__x002F_DateTimeType_x003E__x003C_BindingVariable_x0020_isNull_x003D__x0022_true_x0022__x0020__x002F__x003E__x003C_Keys_x0020_isList_x003D__x0022_true_x0022__x0020_count_x003D__x0022_0_x0022__x0020__x002F__x003E__x003C_Values_x0020_isList_x003D__x0022_true_x0022__x0020_count_x003D__x0022_0_x0022__x0020__x002F__x003E__x003C_CheckedStates_x0020_isList_x003D__x0022_true_x0022__x0020_count_x003D__x0022_0_x0022__x0020__x002F__x003E__x003C__x002F_StiSerializer_x003E_,c826dbc3b9ad4e218f1d51f455d4ba4f</value>
+      <value>,Timezone,Timezone,,System.String,America_x002F_Bogota,False,False,False,False,,c663f6378458419abad4f9b0514682bd</value>
+    </Variables>
+  </Dictionary>
+  <EngineVersion>EngineV2</EngineVersion>
+  <GlobalizationStrings isList="true" count="0" />
+  <Key>aa20d78d34a141619ddda99d645ffd57</Key>
+  <MetaTags isList="true" count="0" />
+  <Pages isList="true" count="1">
+    <Page1 Ref="5" type="Page" isKey="true">
+      <Border>None;Black;2;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Components isList="true" count="6">
+        <Text3 Ref="6" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>50,290,280,70</ClientRectangle>
+          <Conditions isList="true" count="0" />
+          <Expressions isList="true" count="0" />
+          <Font>Arial,8</Font>
+          <Name>Text3</Name>
+          <Page isRef="5" />
+          <Parent isRef="5" />
+          <Text>StartDate: {formated(StartDate)}
+
+EndDate:  {formated(EndDate)}</Text>
+          <TextBrush>Black</TextBrush>
+          <Type>Expression</Type>
+        </Text3>
+        <Text4 Ref="7" type="Text" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>490,360,260,40</ClientRectangle>
+          <Conditions isList="true" count="0" />
+          <Expressions isList="true" count="0" />
+          <Font>Arial,8</Font>
+          <Name>Text4</Name>
+          <Page isRef="5" />
+          <Parent isRef="5" />
+          <Text>{((DateTime)StartDate).ToString("yyyy-MM-dd")}</Text>
+          <TextBrush>Black</TextBrush>
+          <Type>Expression</Type>
+        </Text4>
+        <ReportTitleBand2 Ref="8" type="ReportTitleBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,20,1061,20</ClientRectangle>
+          <Components isList="true" count="1">
+            <Text2 Ref="9" type="Text" isKey="true">
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0,1360,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,14,Bold</Font>
+              <Name>Text2</Name>
+              <Page isRef="5" />
+              <Parent isRef="8" />
+              <Text>Date of Security Walks</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Text2>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <Expressions isList="true" count="0" />
+          <Guid>3227a79562554211b19617eca02a9848</Guid>
+          <Name>ReportTitleBand2</Name>
+          <Page isRef="5" />
+          <Parent isRef="5" />
+        </ReportTitleBand2>
+        <GroupHeaderBand1 Ref="10" type="GroupHeaderBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,80,1061,20</ClientRectangle>
+          <Components isList="true" count="1">
+            <Text1 Ref="11" type="Text" isKey="true">
+              <Border>None;[224:242:241];1;Solid;False;4;Black</Border>
+              <Brush>Transparent</Brush>
+              <ClientRectangle>0,0,1360,20</ClientRectangle>
+              <ComponentStyle>Footer1</ComponentStyle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Segoe UI,9.75,Regular,Point,False,0</Font>
+              <Name>Text1</Name>
+              <Page isRef="5" />
+              <Parent isRef="10" />
+              <Text>Date: {results.scanDate.ToString("yyyy-MM-dd")}
+</Text>
+              <TextBrush>[158:158:158]</TextBrush>
+              <Type>Expression</Type>
+            </Text1>
+          </Components>
+          <Condition>{results.scanDate}</Condition>
+          <Conditions isList="true" count="0" />
+          <Expressions isList="true" count="0" />
+          <Name>GroupHeaderBand1</Name>
+          <NewPageBefore>True</NewPageBefore>
+          <Page isRef="5" />
+          <Parent isRef="5" />
+        </GroupHeaderBand1>
+        <Tableresults Ref="12" type="Stimulsoft.Report.Components.Table.StiTable" isKey="true">
+          <Brush>Transparent</Brush>
+          <BusinessObjectGuid isNull="true" />
+          <ClientRectangle>0,140,1061,60</ClientRectangle>
+          <ColumnCount>27</ColumnCount>
+          <Components isList="true" count="81">
+            <Tableresults_Cell1 Ref="13" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>0,0,90,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>27</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell1</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>Location #</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell1>
+            <Tableresults_Cell2 Ref="14" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>90,0,450,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>28</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell2</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>Location</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell2>
+            <Tableresults_Cell3 Ref="15" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>540,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>29</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell3</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>0</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell3>
+            <Tableresults_Cell4 Ref="16" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>560,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>30</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell4</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>1</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell4>
+            <Tableresults_Cell5 Ref="17" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>580,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>31</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell5</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>2</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell5>
+            <Tableresults_Cell6 Ref="18" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>600,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>32</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell6</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>3</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell6>
+            <Tableresults_Cell7 Ref="19" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>620,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>33</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell7</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>4</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell7>
+            <Tableresults_Cell8 Ref="20" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>640,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>34</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell8</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>5</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell8>
+            <Tableresults_Cell9 Ref="21" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>660,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>35</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell9</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>6</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell9>
+            <Tableresults_Cell10 Ref="22" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>680,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>36</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell10</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>7</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell10>
+            <Tableresults_Cell11 Ref="23" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>700,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>37</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell11</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>8</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell11>
+            <Tableresults_Cell12 Ref="24" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>720,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>38</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell12</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>9</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell12>
+            <Tableresults_Cell13 Ref="25" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>740,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>39</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell13</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>10</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell13>
+            <Tableresults_Cell14 Ref="26" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>760,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>40</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell14</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>11</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell14>
+            <Tableresults_Cell15 Ref="27" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>780,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Editable>True</Editable>
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>41</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell15</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>12</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell15>
+            <Tableresults_Cell16 Ref="28" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>800,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>42</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell16</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>13</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell16>
+            <Tableresults_Cell17 Ref="29" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>820,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>43</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell17</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>14</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell17>
+            <Tableresults_Cell18 Ref="30" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>840,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>44</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell18</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>15</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell18>
+            <Tableresults_Cell19 Ref="31" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>860,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>45</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell19</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>16</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell19>
+            <Tableresults_Cell20 Ref="32" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>880,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>46</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell20</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>17</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell20>
+            <Tableresults_Cell21 Ref="33" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>900,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>47</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell21</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>18</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell21>
+            <Tableresults_Cell22 Ref="34" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>920,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>48</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell22</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>19</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell22>
+            <Tableresults_Cell23 Ref="35" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>940,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>49</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell23</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>20
+</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell23>
+            <Tableresults_Cell24 Ref="36" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>960,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>50</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell24</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>21</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell24>
+            <Tableresults_Cell25 Ref="37" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>980,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>51</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell25</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>22
+</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell25>
+            <Tableresults_Cell26 Ref="38" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>1000,0,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>52</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell26</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>23</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell26>
+            <Tableresults_Cell27 Ref="39" type="TableCell" isKey="true">
+              <Brush>[191:191:191]</Brush>
+              <ClientRectangle>1020,0,41,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>53</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell27</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>Total</Text>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell27>
+            <Tableresults_Cell28 Ref="40" type="TableCell" isKey="true">
+              <Brush>EmptyBrush</Brush>
+              <ClientRectangle>0,20,90,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>0</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell28</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.qrCodeId}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell28>
+            <Tableresults_Cell29 Ref="41" type="TableCell" isKey="true">
+              <Brush>EmptyBrush</Brush>
+              <ClientRectangle>90,20,450,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>1</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell29</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.scanPointName}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell29>
+            <Tableresults_Cell30 Ref="42" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>540,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h0.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>2</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell30</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h0}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell30>
+            <Tableresults_Cell31 Ref="43" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>560,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h1.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>3</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell31</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h1}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell31>
+            <Tableresults_Cell32 Ref="44" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>580,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h2.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>4</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell32</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h2}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell32>
+            <Tableresults_Cell33 Ref="45" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>600,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h3.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>5</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell33</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h3}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell33>
+            <Tableresults_Cell34 Ref="46" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>620,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h4.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>6</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell34</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h4}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell34>
+            <Tableresults_Cell35 Ref="47" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>640,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h5.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>7</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell35</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h5}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell35>
+            <Tableresults_Cell36 Ref="48" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>660,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h6.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>8</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell36</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h6}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell36>
+            <Tableresults_Cell37 Ref="49" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>680,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h7.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>9</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell37</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h7}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell37>
+            <Tableresults_Cell38 Ref="50" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>700,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h8.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>10</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell38</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h8}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell38>
+            <Tableresults_Cell39 Ref="51" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>720,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h9.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>11</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell39</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h9}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell39>
+            <Tableresults_Cell40 Ref="52" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>740,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h10.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>12</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell40</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h10}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell40>
+            <Tableresults_Cell41 Ref="53" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>760,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h11.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>13</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell41</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h11}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell41>
+            <Tableresults_Cell42 Ref="54" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>780,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h12.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>14</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell42</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h12}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell42>
+            <Tableresults_Cell43 Ref="55" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>800,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h13.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>15</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell43</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h13}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell43>
+            <Tableresults_Cell44 Ref="56" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>820,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h14.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>16</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell44</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h14}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell44>
+            <Tableresults_Cell45 Ref="57" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>840,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h15.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>17</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell45</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h15}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell45>
+            <Tableresults_Cell46 Ref="58" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>860,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h16.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>18</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell46</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h16}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell46>
+            <Tableresults_Cell47 Ref="59" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>880,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h17.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>19</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell47</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h17}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell47>
+            <Tableresults_Cell48 Ref="60" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>900,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h18.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>20</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell48</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h18}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell48>
+            <Tableresults_Cell49 Ref="61" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>920,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h19.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>21</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell49</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h19}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell49>
+            <Tableresults_Cell50 Ref="62" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>940,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h20.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>22</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell50</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h20}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell50>
+            <Tableresults_Cell51 Ref="63" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>960,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h21.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>23</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell51</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h21}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell51>
+            <Tableresults_Cell52 Ref="64" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>980,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h22.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>24</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell52</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h22}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell52>
+            <Tableresults_Cell53 Ref="65" type="TableCell" isKey="true">
+              <Brush>[255:255:255]</Brush>
+              <ClientRectangle>1000,20,20,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="1">
+                <value>Brush,results.h23.indexOf_x0028__x0022_X_x0022__x0029__x0020__x003E__x003D__x0020_0_x0020__x003F__x0020__x0022__x0023_00FF00_x0022__x0020_:_x0020__x0022__x0023_FFFFFF_x0022_</value>
+              </Expressions>
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>25</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell53</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.h23}</Text>
+              <TextBrush>Black</TextBrush>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell53>
+            <Tableresults_Cell54 Ref="66" type="TableCell" isKey="true">
+              <Brush>EmptyBrush</Brush>
+              <ClientRectangle>1020,20,41,20</ClientRectangle>
+              <Conditions isList="true" count="1">
+                <value>_x007B_Line_x0020__x0025__x0020_3_x0020__x003D__x003D__x0020_0_x0020__x007D_,[0:0:0],Transparent,Arial_x002C_9,True,False,,,Bottom</value>
+              </Conditions>
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <HideZeros>True</HideZeros>
+              <HorAlignment>Center</HorAlignment>
+              <ID>26</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell54</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{results.Total}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="67" type="PercentageFormat" isKey="true">
+                <DecimalDigits>1</DecimalDigits>
+                <GroupSeparator>,</GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+                <PositivePattern>1</PositivePattern>
+                <State>DecimalDigits</State>
+                <Symbol>%</Symbol>
+              </TextFormat>
+              <Type>DataColumn</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell54>
+            <Tableresults_Cell55 Ref="68" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>0,40,90,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>54</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell55</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell55>
+            <Tableresults_Cell56 Ref="69" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>90,40,450,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>55</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell56</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell56>
+            <Tableresults_Cell57 Ref="70" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>540,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>56</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell57</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell57>
+            <Tableresults_Cell58 Ref="71" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>560,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>57</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell58</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell58>
+            <Tableresults_Cell59 Ref="72" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>580,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>58</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell59</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell59>
+            <Tableresults_Cell60 Ref="73" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>600,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>59</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell60</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell60>
+            <Tableresults_Cell61 Ref="74" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>620,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>60</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell61</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell61>
+            <Tableresults_Cell62 Ref="75" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>640,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>61</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell62</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell62>
+            <Tableresults_Cell63 Ref="76" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>660,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>62</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell63</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell63>
+            <Tableresults_Cell64 Ref="77" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>680,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>63</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell64</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell64>
+            <Tableresults_Cell65 Ref="78" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>700,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>64</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell65</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell65>
+            <Tableresults_Cell66 Ref="79" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>720,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>65</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell66</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell66>
+            <Tableresults_Cell67 Ref="80" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>740,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>66</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell67</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell67>
+            <Tableresults_Cell68 Ref="81" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>760,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>67</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell68</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell68>
+            <Tableresults_Cell69 Ref="82" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>780,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>68</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell69</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell69>
+            <Tableresults_Cell70 Ref="83" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>800,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>69</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell70</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell70>
+            <Tableresults_Cell71 Ref="84" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>820,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>70</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell71</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell71>
+            <Tableresults_Cell72 Ref="85" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>840,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>71</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell72</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell72>
+            <Tableresults_Cell73 Ref="86" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>860,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>72</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell73</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell73>
+            <Tableresults_Cell74 Ref="87" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>880,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>73</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell74</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell74>
+            <Tableresults_Cell75 Ref="88" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>900,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>74</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell75</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell75>
+            <Tableresults_Cell76 Ref="89" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>920,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>75</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell76</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell76>
+            <Tableresults_Cell77 Ref="90" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>940,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>76</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell77</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell77>
+            <Tableresults_Cell78 Ref="91" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>960,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>77</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell78</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell78>
+            <Tableresults_Cell79 Ref="92" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>980,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>78</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell79</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+            </Tableresults_Cell79>
+            <Tableresults_Cell80 Ref="93" type="TableCell" isKey="true">
+              <Brush>White</Brush>
+              <ClientRectangle>1000,40,20,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9</Font>
+              <ID>79</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell80</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <TextBrush>Black</TextBrush>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell80>
+            <Tableresults_Cell81 Ref="94" type="TableCell" isKey="true">
+              <Border>Bottom;Black;1;Solid;False;4;Black</Border>
+              <Brush>[216:216:216]</Brush>
+              <ClientRectangle>1020,40,41,20</ClientRectangle>
+              <Conditions isList="true" count="0" />
+              <Expressions isList="true" count="0" />
+              <Font>Arial,9,Bold</Font>
+              <HorAlignment>Center</HorAlignment>
+              <ID>80</ID>
+              <JoinCells isList="true" count="0" />
+              <Name>Tableresults_Cell81</Name>
+              <Page isRef="5" />
+              <Parent isRef="12" />
+              <Restrictions>AllowMove, AllowSelect, AllowChange</Restrictions>
+              <Text>{Avg(results.Total)}</Text>
+              <TextBrush>Black</TextBrush>
+              <TextFormat Ref="95" type="PercentageFormat" isKey="true">
+                <DecimalDigits>1</DecimalDigits>
+                <GroupSeparator>,</GroupSeparator>
+                <NegativePattern>1</NegativePattern>
+                <PositivePattern>1</PositivePattern>
+                <State>DecimalDigits</State>
+                <Symbol>%</Symbol>
+              </TextFormat>
+              <Type>Expression</Type>
+              <VertAlignment>Center</VertAlignment>
+            </Tableresults_Cell81>
+          </Components>
+          <Conditions isList="true" count="0" />
+          <DataSourceName>results</DataSourceName>
+          <Expressions isList="true" count="0" />
+          <Filters isList="true" count="0" />
+          <FooterRowsCount>1</FooterRowsCount>
+          <HeaderRowsCount>1</HeaderRowsCount>
+          <MinHeight>10</MinHeight>
+          <Name>Tableresults</Name>
+          <NumberID>81</NumberID>
+          <Page isRef="5" />
+          <Parent isRef="5" />
+          <RowCount>3</RowCount>
+          <Sort isList="true" count="0" />
+        </Tableresults>
+        <GroupFooterBand1 Ref="96" type="GroupFooterBand" isKey="true">
+          <Brush>Transparent</Brush>
+          <ClientRectangle>0,240,1061,30</ClientRectangle>
+          <Components isList="true" count="0" />
+          <Conditions isList="true" count="0" />
+          <Expressions isList="true" count="0" />
+          <Name>GroupFooterBand1</Name>
+          <Page isRef="5" />
+          <Parent isRef="5" />
+        </GroupFooterBand1>
+      </Components>
+      <Conditions isList="true" count="0" />
+      <Expressions isList="true" count="0" />
+      <Guid>00af4a12a7dd43e89e0169ab0318f4fd</Guid>
+      <Margins>19.5,19.5,19.5,19.5</Margins>
+      <Name>Page1</Name>
+      <Orientation>Landscape</Orientation>
+      <PageHeight>850</PageHeight>
+      <PageWidth>1100</PageWidth>
+      <PaperSize>Letter</PaperSize>
+      <Report isRef="0" />
+    </Page1>
+  </Pages>
+  <ParameterAlignment>Right</ParameterAlignment>
+  <ReferencedAssemblies isList="true" count="8">
+    <value>System.Dll</value>
+    <value>System.Drawing.Dll</value>
+    <value>System.Windows.Forms.Dll</value>
+    <value>System.Data.Dll</value>
+    <value>System.Xml.Dll</value>
+    <value>Stimulsoft.Base.Dll</value>
+    <value>Stimulsoft.Controls.Dll</value>
+    <value>Stimulsoft.Report.Dll</value>
+  </ReferencedAssemblies>
+  <ReportAlias>date_security_walks</ReportAlias>
+  <ReportAuthor>Mobohubb</ReportAuthor>
+  <ReportChanged>1/2/2026 5:44:52 PM</ReportChanged>
+  <ReportCreated>5/29/2004 10:59:00 AM</ReportCreated>
+  <ReportFile>C:\Users\franc\Documents\Trabajo\moboWeb\publish\stimulsoft-example\public\reports\date_security_walks.mrt</ReportFile>
+  <ReportGuid>33d51fdd393942c4b62bfacc80bb366e</ReportGuid>
+  <ReportName>date_security_walks</ReportName>
+  <ReportUnit>HundredthsOfInch</ReportUnit>
+  <ReportVersion>2026.1.1.0</ReportVersion>
+  <Script>using System;
+using System.Drawing;
+using System.Windows.Forms;
+using System.Data;
+using Stimulsoft.Controls;
+using Stimulsoft.Base.Drawing;
+using Stimulsoft.Report;
+using Stimulsoft.Report.Dialogs;
+using Stimulsoft.Report.Components;
+
+namespace Reports
+{
+    public class date_security_walks : Stimulsoft.Report.StiReport
+    {
+        public date_security_walks()        {
+            this.InitializeComponent();
+        }
+
+        #region StiReport Designer generated code - do not modify
+        #endregion StiReport Designer generated code - do not modify
+    }
+}
+</Script>
+  <ScriptLanguage>CSharp</ScriptLanguage>
+  <ScriptTimeout>1</ScriptTimeout>
+  <Styles isList="true" count="7">
+    <Header1 Ref="97" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>Bottom;[158:158:158];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Font>Segoe UI,21.75,Bold,Point,False,204</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>Header1</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[64:64:64]</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </Header1>
+    <Header2 Ref="98" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>Top, Left, Right;White;1;Solid;False;4;Black</Border>
+      <Brush>[191:191:191]</Brush>
+      <Conditions isList="true" count="0" />
+      <Font>Segoe UI,12,Bold,Point,False,204</Font>
+      <HorAlignment>Center</HorAlignment>
+      <Name>Header2</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[255:255:255]</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </Header2>
+    <Header3 Ref="99" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[224:242:241];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Font>Segoe UI,15.75,Bold,Point,False,204</Font>
+      <Name>Header3</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[166:166:166]</TextBrush>
+    </Header3>
+    <Data1 Ref="100" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>All;White;1;Solid;False;4;Black</Border>
+      <Brush>[229:229:229]</Brush>
+      <Conditions isList="true" count="0" />
+      <Font>Segoe UI,9.75,Regular,Point,False,0</Font>
+      <Name>Data1</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[74:74:74]</TextBrush>
+    </Data1>
+    <Footer1 Ref="101" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>None;[224:242:241];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Font>Segoe UI,9.75,Regular,Point,False,0</Font>
+      <HorAlignment>Right</HorAlignment>
+      <Name>Footer1</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[158:158:158]</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </Footer1>
+    <Footer2 Ref="102" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <AllowUseBorderSides>False</AllowUseBorderSides>
+      <Border>All;[224:242:241];1;Solid;False;4;Black</Border>
+      <Brush>Transparent</Brush>
+      <Conditions isList="true" count="0" />
+      <Font>Segoe UI,9.75,Bold,Point,False,0</Font>
+      <HorAlignment>Right</HorAlignment>
+      <Name>Footer2</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[64:64:64]</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </Footer2>
+    <Footer3 Ref="103" type="Stimulsoft.Report.StiStyle" isKey="true">
+      <Border>All;[224:242:241];1;Solid;False;4;Black</Border>
+      <Brush>[194:194:194]</Brush>
+      <Conditions isList="true" count="0" />
+      <Font>Segoe UI,10,Bold,Point,False,204</Font>
+      <HorAlignment>Right</HorAlignment>
+      <Name>Footer3</Name>
+      <NegativeTextBrush>Red</NegativeTextBrush>
+      <TextBrush>[255:255:255]</TextBrush>
+      <VertAlignment>Center</VertAlignment>
+    </Footer3>
+  </Styles>
+  <UsePlatformDependentScript>False</UsePlatformDependentScript>
+</StiSerializer>
