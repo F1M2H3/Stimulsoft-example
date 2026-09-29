@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Stimulsoft as ReportDashboard } from "stimulsoft-dashboards-js/Scripts/stimulsoft.viewer";
-import { setReportVariables } from "./utils";
-import { LICENSE_KEY_REPORT } from "./constant/report";
+import { setReportVariables } from "../lib/report-utils";
+import { LICENSE_KEY_REPORT } from "../lib/report-constants";
 
 export default function DashboardPage() {
   useEffect(() => {
